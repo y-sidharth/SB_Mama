@@ -1,0 +1,78 @@
+import {
+  Brain,
+  Clock,
+  Heart,
+  Wallet,
+  Compass,
+  BookOpen,
+  Sparkles,
+  Users,
+} from 'lucide-react'
+
+export const STRESS_TYPES = [
+  {
+    id: 'confidence',
+    label: 'Self Confidence',
+    desc: 'Doubting yourself, comparison, imposter feelings',
+    icon: Sparkles,
+    tint: '#F2B85C',
+    orbHue: 38,
+    seed: 'confidence',
+  },
+  {
+    id: 'time',
+    label: 'Time Management',
+    desc: 'Too much to do, always behind schedule',
+    icon: Clock,
+    tint: '#A8C4D4',
+    orbHue: 200,
+    seed: 'time',
+  },
+  {
+    id: 'personal',
+    label: 'Personal Problems',
+    desc: 'Love, family, friends, loneliness',
+    icon: Heart,
+    tint: '#D9A7B0',
+    orbHue: 340,
+    seed: 'personal',
+  },
+  {
+    id: 'financial',
+    label: 'Financial Stress',
+    desc: 'Money worries, bills, future security',
+    icon: Wallet,
+    tint: '#9DB89A',
+    orbHue: 110,
+    seed: 'financial',
+  },
+  {
+    id: 'career',
+    label: 'Career Anxiety',
+    desc: 'Jobs, placements, feeling lost',
+    icon: Compass,
+    tint: '#DD6B4E',
+    orbHue: 20,
+    seed: 'career',
+  },
+  {
+    id: 'academic',
+    label: 'Academic Pressure',
+    desc: 'Exams, grades, study overload',
+    icon: BookOpen,
+    tint: '#A8C4D4',
+    orbHue: 205,
+    seed: 'academic',
+  },
+  {
+    id: 'other',
+    label: 'Other',
+    desc: 'Something else — tell Mama in your words',
+    icon: Users,
+    tint: '#9DB89A',
+    orbHue: 150,
+    seed: 'other',
+  },
+]
+
+export const stressById = (id) => STRESS_TYPES.find((s) => s.id === id)
