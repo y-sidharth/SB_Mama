@@ -187,7 +187,16 @@ export default function CareerDashboard() {
               className="flex gap-3 rounded-card bg-surface p-3 shadow-warm-sm transition-transform active:scale-[0.98]"
             >
               {v.thumb && (
-                <img src={v.thumb} alt="" className="h-16 w-28 shrink-0 rounded-xl object-cover" />
+                <img
+                  src={v.thumb}
+                  alt=""
+                  loading="lazy"
+                  className="h-16 w-28 shrink-0 rounded-xl bg-bg-glow object-cover"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null
+                    e.currentTarget.style.display = 'none'
+                  }}
+                />
               )}
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-sm font-medium text-ink">{v.title}</p>

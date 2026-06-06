@@ -19,12 +19,20 @@ export default function GuidanceSlide({ mood, onAction, onBack, onContinue }) {
     setLoading(true)
     setStep(0)
     setHistory([])
-    askMama({ seed: mood?.seed || 'default' }).then((r) => {
-      if (!alive) return
-      setMessage(r.text)
-      setActions(r.quick)
-      setLoading(false)
-    })
+    askMama({ seed: mood?.seed || 'default' })
+      .then((r) => {
+        if (!alive) return
+        setMessage(r.text)
+        setActions(r.quick)
+      })
+      .catch(() => {
+        if (!alive) return
+        setMessage("Mama can't connect right now — try again in a moment.")
+        setActions([{ label: 'Try again', action: { say: '__retry__' } }])
+      })
+      .finally(() => {
+        if (alive) setLoading(false)
+      })
     return () => {
       alive = false
     }
@@ -39,14 +47,20 @@ export default function GuidanceSlide({ mood, onAction, onBack, onContinue }) {
     setStep((s) => s + 1)
     const nextHistory = [...history, { from: 'user', text: reply.label }]
     setHistory(nextHistory)
-    const r = await askMama({
-      intent: reply.action?.say,
-      seed: mood?.seed,
-      history: nextHistory,
-    })
-    setMessage(r.text)
-    setActions(r.quick)
-    setLoading(false)
+    try {
+      const r = await askMama({
+        intent: reply.action?.say,
+        seed: mood?.seed,
+        history: nextHistory,
+      })
+      setMessage(r.text)
+      setActions(r.quick)
+    } catch {
+      setMessage("Mama can't connect right now — try again in a moment.")
+      setActions([{ label: 'Try again', action: { say: '__retry__' } }])
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (

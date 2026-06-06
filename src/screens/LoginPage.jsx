@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { GoogleLogin } from '@react-oauth/google'
@@ -14,12 +13,8 @@ const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 const IS_DEV = import.meta.env.DEV
 
 export default function LoginPage() {
-  const { loginWithGoogle, loginDemo, isAuthenticated } = useAuth()
+  const { loginWithGoogle, loginDemo } = useAuth()
   const navigate = useNavigate()
-
-  useEffect(() => {
-    if (isAuthenticated) navigate('/career', { replace: true })
-  }, [isAuthenticated, navigate])
 
   function handleGoogleSuccess(credentialResponse) {
     try {

@@ -8,7 +8,7 @@ export default function CareerMama() {
 
   return (
     <div className="relative min-h-[100dvh]">
-      <AnimatePresence mode="wait">
+      <AnimatePresence initial={false}>
         {!profile.intakeComplete ? (
           <motion.div key="intake" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.98 }}>
             <CareerIntake />

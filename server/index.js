@@ -46,22 +46,41 @@ const STUDY_VIDEOS = [
 ]
 
 const CAREER_VIDEOS = [
-  { id: 'Mk0U0L4A0k4', title: 'How to Choose the Right Career Path', channel: 'Skillopedia', thumb: 'https://i.ytimg.com/vi/Mk0U0L4A0k4/hqdefault.jpg' },
-  { id: 'Tt08Km5IY2M', title: 'Career Guidance for Students — Complete Roadmap', channel: 'Apni Kaksha', thumb: 'https://i.ytimg.com/vi/Tt08Km5IY2M/hqdefault.jpg' },
-  { id: 'zxJM0HDSg1A', title: 'How to Prepare for Placements & Interviews', channel: 'CodeHelp', thumb: 'https://i.ytimg.com/vi/zxJM0HDSg1A/hqdefault.jpg' },
+  { id: 'iCvmsMzlF7o', title: 'Why You Will Fail to Have a Great Career', channel: 'TEDx Talks', thumb: 'https://i.ytimg.com/vi/iCvmsMzlF7o/hqdefault.jpg' },
+  { id: '5MgBikgcWnY', title: 'The First 20 Hours — How to Learn Anything', channel: 'TEDx Talks', thumb: 'https://i.ytimg.com/vi/5MgBikgcWnY/hqdefault.jpg' },
+  { id: 'H14bBuluwB8', title: 'Grit: The Power of Passion and Perseverance', channel: 'TED', thumb: 'https://i.ytimg.com/vi/H14bBuluwB8/hqdefault.jpg' },
 ]
 
 function parseModelJson(raw) {
   const trimmed = String(raw || '').trim()
-  try {
-    return JSON.parse(trimmed)
-  } catch {
-    const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i)
-    if (fenced) return JSON.parse(fenced[1].trim())
-    const brace = trimmed.match(/\{[\s\S]*\}/)
-    if (brace) return JSON.parse(brace[0])
-    throw new Error('invalid_json')
+  if (!trimmed) throw new Error('empty')
+
+  const candidates = [trimmed]
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i)
+  if (fenced) candidates.unshift(fenced[1].trim())
+  const unfenced = trimmed.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim()
+  if (unfenced !== trimmed) candidates.push(unfenced)
+
+  const start = unfenced.indexOf('{')
+  const end = unfenced.lastIndexOf('}')
+  if (start >= 0 && end > start) {
+    candidates.push(unfenced.slice(start, end + 1))
   }
+
+  for (const candidate of candidates) {
+    try {
+      return JSON.parse(candidate)
+    } catch {
+      /* try next */
+    }
+  }
+
+  // Ollama sometimes returns plain prose — wrap as Mama reply instead of failing
+  const plain = unfenced.replace(/```/g, '').trim()
+  if (plain.length > 0) {
+    return { reply: plain.slice(0, 800), quick_replies: ['Tell me more', 'Try again'], route: null }
+  }
+  throw new Error('invalid_json')
 }
 
 function buildSystemPrompt({ context, plan, mode }) {

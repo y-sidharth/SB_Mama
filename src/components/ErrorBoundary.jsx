@@ -16,6 +16,7 @@ export default class ErrorBoundary extends Component {
   componentDidCatch(error, info) {
     // log quietly for devs; never surface the raw error to the user
     if (import.meta.env.DEV) console.warn('[Mama] caught:', error, info)
+    document.getElementById('boot-loader')?.classList.add('boot-loader--hide')
   }
 
   reset = () => this.setState({ failed: false })
@@ -27,7 +28,7 @@ export default class ErrorBoundary extends Component {
       <>
         <div className="app-bg" />
         <div className="app-grain" />
-        <div className="stage items-center justify-center px-8 text-center">
+        <div className="app-shell grid min-h-[100dvh] place-items-center px-8 text-center">
           <MamaOrb size={150} hue={32} speaking />
           <h1 className="mt-8 font-display text-3xl font-light text-ink">Working on it…</h1>
           <p className="mt-2 max-w-xs text-ink-soft">

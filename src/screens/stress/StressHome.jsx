@@ -63,23 +63,31 @@ export default function StressHome() {
       historyRef.current = [...historyRef.current, { from: 'user', text: userText }]
     }
 
-    const r = await askMama({
-      userText,
-      intent: intent || replyAction?.say,
-      seed: activeType,
-      history: historyRef.current,
-      context: 'stress-home',
-      mode: 'stress',
-      stressType: activeType,
-    })
+    try {
+      const r = await askMama({
+        userText,
+        intent: intent || replyAction?.say,
+        seed: activeType,
+        history: historyRef.current,
+        context: 'stress-home',
+        mode: 'stress',
+        stressType: activeType,
+      })
 
-    setTyping(false)
-    setQuick(r.quick || [])
-    setSuggestions(r.suggestions || [])
-    setLastError(r.error)
-    const mamaMsg = { from: 'mama', text: r.text, offline: r.offline, error: r.error }
-    setThread((t) => [...t, mamaMsg])
-    historyRef.current = [...historyRef.current, { from: 'mama', text: r.text }]
+      setQuick(r.quick || [])
+      setSuggestions(r.suggestions || [])
+      setLastError(r.error)
+      const mamaMsg = { from: 'mama', text: r.text, offline: r.offline, error: r.error }
+      setThread((t) => [...t, mamaMsg])
+      historyRef.current = [...historyRef.current, { from: 'mama', text: r.text }]
+    } catch {
+      setLastError(true)
+      const errMsg = { from: 'mama', text: "Mama can't connect right now — try again in a moment.", error: true }
+      setThread((t) => [...t, errMsg])
+      setQuick([{ label: 'Try again', action: { say: '__retry__' } }])
+    } finally {
+      setTyping(false)
+    }
   }
 
   function pickType(t) {

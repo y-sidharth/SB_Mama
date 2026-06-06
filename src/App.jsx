@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { GoogleOAuthProvider } from '@react-oauth/google'
 import { AuthProvider } from './context/AuthContext'
@@ -19,7 +20,20 @@ import CareerMama from './screens/CareerMama'
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 
+function dismissBootLoader() {
+  const el = document.getElementById('boot-loader')
+  if (!el || el.classList.contains('boot-loader--hide')) return
+  el.classList.add('boot-loader--hide')
+  el.setAttribute('aria-busy', 'false')
+}
+
 export default function App() {
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      requestAnimationFrame(dismissBootLoader)
+    })
+    return () => cancelAnimationFrame(id)
+  }, [])
   const app = (
     <AuthProvider>
       <StudyProvider>

@@ -77,36 +77,48 @@ export default function AskMamaChat({
       historyRef.current = [...historyRef.current, { from: 'user', text: userText }]
     }
 
-    const streamOn = import.meta.env.VITE_AI_STREAM === 'true'
-    let liveText = ''
+    try {
+      const streamOn = import.meta.env.VITE_AI_STREAM === 'true'
+      let liveText = ''
 
-    const r = await askMama({
-      userText,
-      intent: intent || replyAction?.say,
-      history: historyRef.current,
-      context,
-      plan,
-      mode,
-      stressType,
-      onChunk: streamOn
-        ? (chunk) => {
-            liveText += chunk
-            setStreamingText(liveText)
-          }
-        : undefined,
-    })
+      const r = await askMama({
+        userText,
+        intent: intent || replyAction?.say,
+        history: historyRef.current,
+        context,
+        plan,
+        mode,
+        stressType,
+        onChunk: streamOn
+          ? (chunk) => {
+              liveText += chunk
+              setStreamingText(liveText)
+            }
+          : undefined,
+      })
 
-    if (r.planUpdate && onPlanUpdate) onPlanUpdate(r.planUpdate)
-    if (onReply) onReply(r)
+      if (r.planUpdate && onPlanUpdate) onPlanUpdate(r.planUpdate)
+      if (onReply) onReply(r)
 
-    setTyping(false)
-    setStreamingText('')
-    setQuick(r.quick || [])
-    setLastMeta({ offline: r.offline, error: r.error, rateLimited: r.rateLimited })
+      setQuick(r.quick || [])
+      setLastMeta({ offline: r.offline, error: r.error, rateLimited: r.rateLimited })
 
-    const mamaMsg = { from: 'mama', text: r.text, offline: r.offline, error: r.error }
-    setThread((t) => [...t, mamaMsg])
-    historyRef.current = [...historyRef.current, { from: 'mama', text: r.text }]
+      const mamaMsg = { from: 'mama', text: r.text, offline: r.offline, error: r.error }
+      setThread((t) => [...t, mamaMsg])
+      historyRef.current = [...historyRef.current, { from: 'mama', text: r.text }]
+    } catch {
+      const errMsg = {
+        from: 'mama',
+        text: MAMA_CONNECTION_ERROR,
+        error: true,
+      }
+      setThread((t) => [...t, errMsg])
+      setLastMeta({ offline: false, error: true, rateLimited: false })
+      setQuick([{ label: 'Try again', action: { say: '__retry__' } }])
+    } finally {
+      setTyping(false)
+      setStreamingText('')
+    }
   }
 
   function submitDraft() {

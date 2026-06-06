@@ -3,9 +3,9 @@
 import { STUDY_VIDEOS } from '../data/content'
 
 const CAREER_VIDEOS = [
-  { id: 'Mk0U0L4A0k4', title: 'How to Choose the Right Career Path', channel: 'Skillopedia', thumb: 'https://i.ytimg.com/vi/Mk0U0L4A0k4/hqdefault.jpg' },
-  { id: 'Tt08Km5IY2M', title: 'Career Guidance for Students — Complete Roadmap', channel: 'Apni Kaksha', thumb: 'https://i.ytimg.com/vi/Tt08Km5IY2M/hqdefault.jpg' },
-  { id: 'zxJM0HDSg1A', title: 'How to Prepare for Placements & Interviews', channel: 'CodeHelp', thumb: 'https://i.ytimg.com/vi/zxJM0HDSg1A/hqdefault.jpg' },
+  { id: 'iCvmsMzlF7o', title: 'Why You Will Fail to Have a Great Career', channel: 'TEDx Talks', thumb: 'https://i.ytimg.com/vi/iCvmsMzlF7o/hqdefault.jpg' },
+  { id: '5MgBikgcWnY', title: 'The First 20 Hours — How to Learn Anything', channel: 'TEDx Talks', thumb: 'https://i.ytimg.com/vi/5MgBikgcWnY/hqdefault.jpg' },
+  { id: 'H14bBuluwB8', title: 'Grit: The Power of Passion and Perseverance', channel: 'TED', thumb: 'https://i.ytimg.com/vi/H14bBuluwB8/hqdefault.jpg' },
 ]
 
 export async function findStudyVideos(query) {
